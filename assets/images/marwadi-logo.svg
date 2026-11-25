@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" width="100%" height="100%">
+    <defs>
+        <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#087F8C" />
+            <stop offset="100%" stop-color="#12365A" />
+        </linearGradient>
+    </defs>
+    <!-- Crest Shield Icon -->
+    <g transform="translate(10, 10)">
+        <!-- Shield Background -->
+        <path d="M30 4 L54 14 C54 36 30 52 30 54 C30 52 6 36 6 14 Z" fill="url(#shieldGrad)" stroke="#D6A84B" stroke-width="2.5"/>
+        <!-- Golden Sun / Knowledge Rays -->
+        <circle cx="30" cy="22" r="7" fill="#D6A84B" />
+        <!-- Open Book (Wisdom) -->
+        <path d="M16 38 Q30 32 30 42 Q30 32 44 38 Q44 44 30 38 Q16 44 16 38 Z" fill="#FFFFFF"/>
+        <path d="M30 35 L30 43" stroke="#D6A84B" stroke-width="2"/>
+    </g>
+    <!-- Brand Typography -->
+    <!-- MARWADI UNIVERSITY -->
+    <text x="80" y="36" font-family="'Poppins', sans-serif" font-size="20" font-weight="700" fill="#12365A" letter-spacing="1.5">MARWADI</text>
+    <text x="210" y="36" font-family="'Poppins', sans-serif" font-size="20" font-weight="400" fill="#087F8C" letter-spacing="1">UNIVERSITY</text>
+    <!-- Subtitle Line -->
+    <line x1="80" y1="44" x2="390" y2="44" stroke="#D6A84B" stroke-width="1.5" />
+    <text x="80" y="58" font-family="'Poppins', sans-serif" font-size="9" font-weight="600" fill="#718096" letter-spacing="1.8">COMPUTER ENGINEERING DEPARTMENT</text>
+</svg>
+

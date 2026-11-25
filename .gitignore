@@ -1,0 +1,7 @@
+# Temporary check scripts
+check_db.php
+check_row.php
+debug_columns.php
+fix_columns.php
+inspect_schema.php
+seed_data.php

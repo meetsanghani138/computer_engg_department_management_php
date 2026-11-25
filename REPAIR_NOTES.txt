@@ -1,0 +1,34 @@
+CEDMS REPAIR NOTES
+==================
+
+This repair package addresses the errors shown in the supplied screenshots:
+
+1. Unknown column 'drive_status' in dashboard.php
+   - config/db.php now creates placement_drives if missing and adds drive_status
+     (plus the other columns used by the placement pages) to older/partial schemas.
+
+2. Unknown column 'a.drive_id' in placements/drives.php and auth/student_portal.php
+   - config/db.php now adds drive_id, application_date, remarks and updated_at
+     to the existing placement_applications table without deleting old records.
+
+3. Table 'faculty_subjects' doesn't exist in econtent/index.php
+   - config/db.php now creates faculty_subjects and e_contents if missing.
+
+4. Faculty registration submit
+   - faculty/add.php now processes POST requests consistently, and explicitly
+     restricts faculty creation to Admin accounts. This is intentional: a student
+     login cannot create faculty accounts. Log out of Student and sign in as Admin.
+
+INSTALL
+-------
+1. Back up your current CEDMS folder and department_management database.
+2. Extract this ZIP. Copy the included CEDMS folder into XAMPP htdocs, replacing
+   the old CEDMS folder only after taking a backup.
+3. Keep your database name and credentials in config/db.php if they differ.
+4. Start Apache and MySQL. Open http://localhost/CEDMS/ once while logged in as
+   Admin. config/db.php performs safe, idempotent CREATE/ALTER checks on page load.
+5. Log out using http://localhost/CEDMS/auth/login.php?logout=1, then sign in as
+   Admin to add faculty. Students are not authorized to add faculty.
+
+No existing attendance or academic records are dropped by these repairs.
+PHP syntax validation was run on all PHP files in this package.
