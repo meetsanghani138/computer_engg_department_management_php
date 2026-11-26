@@ -38,7 +38,7 @@ if ($full_name === '') $full_name = $profile['name'] ?? ($_SESSION['faculty_name
 // 1. Assigned Subjects
 $stat_subjects = faculty_stat_count($db, "SELECT COUNT(*) total FROM faculty_subjects WHERE faculty_id=?", $fid);
 // 2. Enrolled Students
-$stat_students = faculty_stat_count($db, "SELECT COUNT(DISTINCT s.id) total FROM faculty_subjects fs JOIN students s ON s.semester=fs.semester AND s.division=fs.division WHERE fs.faculty_id=?", $fid);
+$stat_students = faculty_stat_count($db, "SELECT COUNT(DISTINCT s.id) total FROM faculty_subjects fs JOIN students s ON s.semester=fs.semester AND s.division COLLATE utf8mb4_unicode_ci = fs.division COLLATE utf8mb4_unicode_ci WHERE fs.faculty_id=?", $fid);
 // 3. Active Assignments
 $stat_assignments = faculty_stat_count($db, "SELECT COUNT(*) total FROM assignments WHERE faculty_id=?", $fid);
 // 4. Study Materials

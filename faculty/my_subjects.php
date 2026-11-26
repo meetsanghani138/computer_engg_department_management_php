@@ -8,7 +8,7 @@ $fid = (int)($_SESSION['faculty_id'] ?? 0);
 $q = mysqli_prepare($db, "SELECT fs.subject_id, fs.semester, fs.division, s.subject_code, s.subject_name, s.type, s.credits,
     (SELECT COUNT(*) FROM e_contents WHERE subject_id=fs.subject_id AND semester=fs.semester AND division=fs.division) as materials_count,
     (SELECT COUNT(*) FROM assignments WHERE subject_id=fs.subject_id AND semester=fs.semester AND division=fs.division) as assignments_count,
-    (SELECT COUNT(*) FROM students WHERE semester=fs.semester AND division=fs.division) as students_count
+    (SELECT COUNT(*) FROM students WHERE semester=fs.semester AND division COLLATE utf8mb4_unicode_ci = fs.division COLLATE utf8mb4_unicode_ci) as students_count
     FROM faculty_subjects fs 
     JOIN subjects s ON s.id=fs.subject_id 
     WHERE fs.faculty_id=? 
