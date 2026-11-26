@@ -1,6 +1,6 @@
 <?php
 // Database Configuration - Department Management System
-$db = @mysqli_connect("localhost", "root", "");
+$db = @mysqli_connect("localhost", "root", "" , "department_management");
 
 if (!$db) {
     die("Database Connection failed: " . mysqli_connect_error());
