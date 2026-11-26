@@ -35,8 +35,13 @@ $current_page = $_SERVER['REQUEST_URI'];
             </a>
         </li>
         <li>
-            <a href="<?php echo $base_url; ?>/subjects/" class="<?php echo (strpos($current_page, 'subjects') !== false) ? 'active' : ''; ?>">
+            <a href="<?php echo $base_url; ?>/subjects/" class="<?php echo (strpos($current_page, 'subjects') !== false && strpos($current_page, 'assign') === false) ? 'active' : ''; ?>">
                 <i class="fas fa-book-open"></i> Subjects
+            </a>
+        </li>
+        <li>
+            <a href="<?php echo $base_url; ?>/econtent/assign.php" class="<?php echo (strpos($current_page, 'assign') !== false) ? 'active' : ''; ?>">
+                <i class="fas fa-user-tag"></i> Assign Subjects
             </a>
         </li>
         <li>

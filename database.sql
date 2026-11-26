@@ -212,7 +212,7 @@ CREATE TABLE `e_contents` (
   `faculty_id` int(11) NOT NULL,
   `subject_id` int(11) NOT NULL,
   `semester` int(11) NOT NULL,
-  `division` varchar(10) NOT NULL,
+  `division` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'A',
   `unit_number` int(11) NOT NULL DEFAULT 1,
   `category` varchar(60) NOT NULL,
   `title` varchar(200) NOT NULL,
@@ -318,16 +318,17 @@ CREATE TABLE `faculty_subjects` (
   `faculty_id` int(11) NOT NULL,
   `subject_id` int(11) NOT NULL,
   `semester` int(11) NOT NULL,
-  `division` varchar(10) NOT NULL DEFAULT 'A',
+  `division` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'A',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_faculty_subject_scope` (`faculty_id`,`subject_id`,`semester`,`division`),
   KEY `idx_subject_scope` (`subject_id`,`semester`,`division`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `faculty_subjects` WRITE;
 /*!40000 ALTER TABLE `faculty_subjects` DISABLE KEYS */;
+INSERT INTO `faculty_subjects` VALUES (1,4,1,6,'A','2026-11-26 14:55:46'),(2,4,2,6,'A','2026-11-26 14:55:46'),(3,4,3,6,'B','2026-11-26 14:55:46'),(4,5,4,6,'A','2026-11-26 14:55:46'),(5,5,5,1,'A','2026-11-26 14:55:46'),(6,3,6,1,'A','2026-11-26 14:55:46'),(7,3,7,1,'B','2026-11-26 14:55:46');
 /*!40000 ALTER TABLE `faculty_subjects` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `messages`;
