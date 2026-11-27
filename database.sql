@@ -142,12 +142,12 @@ CREATE TABLE `assignments` (
   PRIMARY KEY (`assignment_id`),
   KEY `idx_assignment_faculty` (`faculty_id`),
   KEY `idx_assignment_scope` (`subject_id`,`semester`,`division`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `assignments` WRITE;
 /*!40000 ALTER TABLE `assignments` DISABLE KEYS */;
-INSERT INTO `assignments` VALUES (1,4,1,6,'A',1,'Assignment 1: Distributed Transactions & Concurrency Control','Theoretical and practical implementation of 2-Phase Locking and Raft Consensus algorithm.','Submit report in PDF format.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:32:49'),(2,4,5,1,'A',1,'Calculus Assignment 1: Differential Equations & Limits','Practice assignment on limits and partial derivatives.','Handwritten or typed PDF accepted.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:32:49');
+INSERT INTO `assignments` VALUES (1,4,1,6,'A',1,'Assignment 1: Distributed Transactions & Concurrency Control','Theoretical and practical implementation of 2-Phase Locking and Raft Consensus algorithm.','Submit report in PDF format.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:32:49'),(2,4,5,1,'A',1,'Calculus Assignment 1: Differential Equations & Limits','Practice assignment on limits and partial derivatives.','Handwritten or typed PDF accepted.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:32:49'),(3,4,36,5,'A',1,'Assignment 1: Recurrence Relations & Sorting Complexity','Solve recurrence relations using Master Theorem and implement Quick Sort with median-of-three pivot.','Submit typed PDF with code and recurrence derivations.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:46:56');
 /*!40000 ALTER TABLE `assignments` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `attendance`;
@@ -226,12 +226,12 @@ CREATE TABLE `e_contents` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`content_id`),
   KEY `idx_content_scope` (`subject_id`,`semester`,`division`,`unit_number`,`visibility_status`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `e_contents` WRITE;
 /*!40000 ALTER TABLE `e_contents` DISABLE KEYS */;
-INSERT INTO `e_contents` VALUES (1,4,1,6,'A',1,'Lecture Notes','Unit 1: Query Optimization and Indexing Complete Notes','Detailed notes on B+ Trees, Hash Indexes and Cost-based Query Execution Plans.','uploads/materials/sample_notes.pdf','pdf',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(2,4,1,6,'A',1,'Presentation (PPT)','Unit 1: Advanced Relational Algebra & Query Trees Slides','Official classroom presentation slide deck for Chapter 1.','uploads/ppt_notes/sample_slides.pptx','pptx',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(3,4,5,1,'A',1,'Lecture Notes','Unit 1: Differential Calculus Complete Formula Handbook','Core limits, continuous functions and derivatives formula sheet.','uploads/materials/calculus_notes.pdf','pdf',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(4,4,5,1,'A',1,'Presentation (PPT)','Unit 1: Limits & Continuity Slide Presentation','Classroom slide deck covering theorems and worked examples.','uploads/ppt_notes/calculus_slides.pptx','pptx',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15');
+INSERT INTO `e_contents` VALUES (1,4,1,6,'A',1,'Lecture Notes','Unit 1: Query Optimization and Indexing Complete Notes','Detailed notes on B+ Trees, Hash Indexes and Cost-based Query Execution Plans.','uploads/materials/sample_notes.pdf','pdf',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(2,4,1,6,'A',1,'Presentation (PPT)','Unit 1: Advanced Relational Algebra & Query Trees Slides','Official classroom presentation slide deck for Chapter 1.','uploads/ppt_notes/sample_slides.pptx','pptx',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(3,4,5,1,'A',1,'Lecture Notes','Unit 1: Differential Calculus Complete Formula Handbook','Core limits, continuous functions and derivatives formula sheet.','uploads/materials/calculus_notes.pdf','pdf',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(4,4,5,1,'A',1,'Presentation (PPT)','Unit 1: Limits & Continuity Slide Presentation','Classroom slide deck covering theorems and worked examples.','uploads/ppt_notes/calculus_slides.pptx','pptx',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(5,4,36,5,'A',1,'Presentation (PPT)','Unit 1: Asymptotic Notations & Divide-and-Conquer Slides','Classroom presentation deck on Big-O, Theta, Omega and Merge Sort analysis.','uploads/ppt_notes/daa_unit1_slides.pptx','pptx',NULL,'Published','2026-11-27 04:46:56','2026-11-27 04:46:56'),(6,4,38,5,'A',1,'Presentation (PPT)','Unit 1: Introduction to AI Agents & State Space Search Slides','Official PowerPoint lecture slides on BFS, DFS, and A* heuristic search.','uploads/ppt_notes/ai_unit1_slides.pptx','pptx',NULL,'Published','2026-11-27 04:46:56','2026-11-27 04:46:56'),(7,5,35,5,'A',1,'Lecture Notes','Unit 1: 8085 Microprocessor Architecture & Pin Diagram Notes','Handwritten comprehensive notes covering registers, bus structure and ALU.','uploads/materials/micro_unit1_notes.pdf','pdf',NULL,'Published','2026-11-27 04:46:56','2026-11-27 04:46:56'),(8,5,37,5,'A',1,'Lecture Notes','Unit 1: C# & .NET Core Framework Architecture Notes','Complete study guide on CLR, CTS, Garbage Collection and OOP in C#.','uploads/materials/dotnet_unit1_notes.pdf','pdf',NULL,'Published','2026-11-27 04:46:56','2026-11-27 04:46:56');
 /*!40000 ALTER TABLE `e_contents` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `examination_results`;
@@ -325,12 +325,12 @@ CREATE TABLE `faculty_subjects` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_faculty_subject_scope` (`faculty_id`,`subject_id`,`semester`,`division`),
   KEY `idx_subject_scope` (`subject_id`,`semester`,`division`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `faculty_subjects` WRITE;
 /*!40000 ALTER TABLE `faculty_subjects` DISABLE KEYS */;
-INSERT INTO `faculty_subjects` VALUES (1,4,1,6,'A','2026-11-26 14:55:46'),(2,4,2,6,'A','2026-11-26 14:55:46'),(3,4,3,6,'B','2026-11-26 14:55:46'),(4,5,4,6,'A','2026-11-26 14:55:46'),(5,5,5,1,'A','2026-11-26 14:55:46'),(6,3,6,1,'A','2026-11-26 14:55:46'),(7,3,7,1,'B','2026-11-26 14:55:46');
+INSERT INTO `faculty_subjects` VALUES (1,4,1,6,'A','2026-11-26 14:55:46'),(2,4,2,6,'A','2026-11-26 14:55:46'),(3,4,3,6,'B','2026-11-26 14:55:46'),(4,5,4,6,'A','2026-11-26 14:55:46'),(5,5,5,1,'A','2026-11-26 14:55:46'),(6,3,6,1,'A','2026-11-26 14:55:46'),(7,3,7,1,'B','2026-11-26 14:55:46'),(8,4,36,5,'A','2026-11-27 04:46:56'),(9,4,38,5,'A','2026-11-27 04:46:56'),(10,5,35,5,'A','2026-11-27 04:46:56'),(11,5,37,5,'A','2026-11-27 04:46:56');
 /*!40000 ALTER TABLE `faculty_subjects` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `messages`;
