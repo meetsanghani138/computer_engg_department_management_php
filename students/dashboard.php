@@ -39,7 +39,7 @@ $stat_att_pct = ($att_data && $att_data['total'] > 0) ? round(($att_data['presen
 // 3. Pending Assignments
 $asg_pending_q = mysqli_query($db, "SELECT COUNT(*) as c 
     FROM assignments a 
-    WHERE a.semester=$sem AND (a.division='$div' OR a.division='all') 
+    WHERE a.semester=$sem AND (TRIM(UPPER(a.division))=TRIM(UPPER('$div')) OR LOWER(a.division)='all' OR a.division='' OR a.division IS NULL) 
     AND a.assignment_id NOT IN (SELECT assignment_id FROM assignment_submissions WHERE student_id=$sid)");
 $stat_pending_asg = $asg_pending_q ? (int)mysqli_fetch_assoc($asg_pending_q)['c'] : 0;
 
@@ -78,14 +78,14 @@ $upcoming_asg = mysqli_query($db, "SELECT a.*, s.subject_name, s.subject_code,
     (SELECT status FROM assignment_submissions WHERE assignment_id=a.assignment_id AND student_id=$sid) as submission_status
     FROM assignments a
     JOIN subjects s ON s.id=a.subject_id
-    WHERE a.semester=$sem AND (a.division='$div' OR a.division='all')
+    WHERE a.semester=$sem AND (TRIM(UPPER(a.division))=TRIM(UPPER('$div')) OR LOWER(a.division)='all' OR a.division='' OR a.division IS NULL)
     ORDER BY a.due_date ASC LIMIT 5");
 
 // 5. Recent Study Materials
 $recent_mat = mysqli_query($db, "SELECT e.*, s.subject_name, s.subject_code 
     FROM e_contents e 
     JOIN subjects s ON s.id=e.subject_id 
-    WHERE e.semester=$sem AND (e.division='$div' OR e.division='all') AND e.visibility_status='Published' 
+    WHERE e.semester=$sem AND (TRIM(UPPER(e.division))=TRIM(UPPER('$div')) OR LOWER(e.division)='all' OR e.division='' OR e.division IS NULL) AND e.visibility_status='Published' 
     ORDER BY e.uploaded_at DESC LIMIT 5");
 
 // 6. Recent Announcements

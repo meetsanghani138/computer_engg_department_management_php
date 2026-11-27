@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_assignment']))
     $assign_id = (int)$_POST['assignment_id'];
 
     // Verify assignment belongs to student's semester and division
-    $v_stmt = mysqli_prepare($db, "SELECT * FROM assignments WHERE assignment_id=? AND semester=? AND (division=? OR division='all')");
+    $v_stmt = mysqli_prepare($db, "SELECT * FROM assignments WHERE assignment_id=? AND semester=? AND (TRIM(UPPER(division))=TRIM(UPPER(?)) OR LOWER(division)='all' OR division='')");
     mysqli_stmt_bind_param($v_stmt, 'iis', $assign_id, $sem, $div);
     mysqli_stmt_execute($v_stmt);
     $assign = mysqli_fetch_assoc(mysqli_stmt_get_result($v_stmt));
@@ -78,7 +78,7 @@ $asg_query = mysqli_prepare($db, "SELECT a.*, s.subject_name, s.subject_code,
     JOIN subjects s ON s.id=a.subject_id
     LEFT JOIN faculty f ON f.id=a.faculty_id
     LEFT JOIN assignment_submissions sub ON sub.assignment_id=a.assignment_id AND sub.student_id=?
-    WHERE a.semester=? AND (a.division=? OR a.division='all')
+    WHERE a.semester=? AND (TRIM(UPPER(a.division))=TRIM(UPPER(?)) OR LOWER(a.division)='all' OR a.division='' OR a.division IS NULL)
     ORDER BY a.due_date ASC");
 mysqli_stmt_bind_param($asg_query, 'iis', $sid, $sem, $div);
 mysqli_stmt_execute($asg_query);

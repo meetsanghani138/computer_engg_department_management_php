@@ -127,7 +127,7 @@ CREATE TABLE `assignments` (
   `faculty_id` int(11) NOT NULL,
   `subject_id` int(11) NOT NULL,
   `semester` int(11) NOT NULL,
-  `division` varchar(10) NOT NULL,
+  `division` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'A',
   `unit_number` int(11) NOT NULL DEFAULT 1,
   `title` varchar(200) NOT NULL,
   `description` text DEFAULT NULL,
@@ -142,11 +142,12 @@ CREATE TABLE `assignments` (
   PRIMARY KEY (`assignment_id`),
   KEY `idx_assignment_faculty` (`faculty_id`),
   KEY `idx_assignment_scope` (`subject_id`,`semester`,`division`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `assignments` WRITE;
 /*!40000 ALTER TABLE `assignments` DISABLE KEYS */;
+INSERT INTO `assignments` VALUES (1,4,1,6,'A',1,'Assignment 1: Distributed Transactions & Concurrency Control','Theoretical and practical implementation of 2-Phase Locking and Raft Consensus algorithm.','Submit report in PDF format.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:32:49'),(2,4,5,1,'A',1,'Calculus Assignment 1: Differential Equations & Limits','Practice assignment on limits and partial derivatives.','Handwritten or typed PDF accepted.',NULL,'2026-11-27','2026-12-11',100.00,1,'Published','2026-11-27 04:32:49');
 /*!40000 ALTER TABLE `assignments` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `attendance`;
@@ -602,7 +603,7 @@ CREATE TABLE `students` (
   `user_id` int(11) NOT NULL,
   `enrollment_no` varchar(50) NOT NULL,
   `semester` tinyint(4) NOT NULL DEFAULT 1,
-  `division` varchar(5) NOT NULL DEFAULT 'A',
+  `division` varchar(10) NOT NULL DEFAULT 'A',
   `batch` varchar(20) NOT NULL DEFAULT '2024-2028',
   `phone` varchar(20) DEFAULT NULL,
   `address` text DEFAULT NULL,
