@@ -19,7 +19,7 @@ $sql = "SELECT e.*, s.subject_name, s.subject_code,
     FROM e_contents e
     JOIN subjects s ON s.id=e.subject_id
     LEFT JOIN faculty f ON f.id=e.faculty_id
-    WHERE e.semester=? AND (e.division=? OR e.division='all') AND e.visibility_status='Published'";
+    WHERE e.semester=? AND (TRIM(UPPER(e.division))=TRIM(UPPER(?)) OR LOWER(e.division)='all' OR e.division='' OR e.division IS NULL) AND e.visibility_status='Published'";
 
 $params = [$sem, $div];
 $types = 'is';

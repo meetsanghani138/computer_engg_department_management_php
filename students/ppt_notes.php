@@ -17,7 +17,7 @@ $q = mysqli_prepare($db, "SELECT e.*, s.subject_name, s.subject_code,
     FROM e_contents e
     JOIN subjects s ON s.id=e.subject_id
     LEFT JOIN faculty f ON f.id=e.faculty_id
-    WHERE e.semester=? AND (e.division=? OR e.division='all') 
+    WHERE e.semester=? AND (TRIM(UPPER(e.division))=TRIM(UPPER(?)) OR LOWER(e.division)='all' OR e.division='' OR e.division IS NULL) 
     AND e.category IN ('Presentation (PPT)', 'Lecture Slides', 'Handwritten Notes', 'Lecture Notes')
     AND e.visibility_status='Published'
     ORDER BY e.uploaded_at DESC");

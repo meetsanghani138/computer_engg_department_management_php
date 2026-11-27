@@ -226,11 +226,12 @@ CREATE TABLE `e_contents` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   PRIMARY KEY (`content_id`),
   KEY `idx_content_scope` (`subject_id`,`semester`,`division`,`unit_number`,`visibility_status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 LOCK TABLES `e_contents` WRITE;
 /*!40000 ALTER TABLE `e_contents` DISABLE KEYS */;
+INSERT INTO `e_contents` VALUES (1,4,1,6,'A',1,'Lecture Notes','Unit 1: Query Optimization and Indexing Complete Notes','Detailed notes on B+ Trees, Hash Indexes and Cost-based Query Execution Plans.','uploads/materials/sample_notes.pdf','pdf',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(2,4,1,6,'A',1,'Presentation (PPT)','Unit 1: Advanced Relational Algebra & Query Trees Slides','Official classroom presentation slide deck for Chapter 1.','uploads/ppt_notes/sample_slides.pptx','pptx',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(3,4,5,1,'A',1,'Lecture Notes','Unit 1: Differential Calculus Complete Formula Handbook','Core limits, continuous functions and derivatives formula sheet.','uploads/materials/calculus_notes.pdf','pdf',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15'),(4,4,5,1,'A',1,'Presentation (PPT)','Unit 1: Limits & Continuity Slide Presentation','Classroom slide deck covering theorems and worked examples.','uploads/ppt_notes/calculus_slides.pptx','pptx',NULL,'Published','2026-11-27 04:35:15','2026-11-27 04:35:15');
 /*!40000 ALTER TABLE `e_contents` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `examination_results`;
